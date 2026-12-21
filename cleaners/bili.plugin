@@ -1,0 +1,19 @@
+#!name = B站 gRPC 广告净化
+#!desc = 普通广告、推荐位与页面净化；不改写账户、财务或会员权益。
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/bili.js, tag=B站 gRPC 数据包净化, requires-body=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/bili.js, tag=B站 gRPC 数据包净化, requires-body=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/bili.js, tag=B站 gRPC 数据包净化, requires-body=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/bili.js, tag=B站 gRPC 数据包净化, requires-body=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/bili.js, tag=B站 gRPC 数据包净化, requires-body=true
+
+[Rewrite]
+^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ reject-dict
+^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ reject-200
+^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ reject-dict
+
+[MITM]
+hostname = *bili*, api-pt.chuangyuejoy.com

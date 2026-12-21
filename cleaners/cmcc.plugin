@@ -1,0 +1,15 @@
+#!name = 中国移动 App 广告净化
+#!desc = 普通广告、推荐位与页面净化；不改写账户、财务或会员权益。
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/(DN\/init\/getNavigation|DN\/bottomNavigationService\/getNavigationInfo|DN\/homePage\/getTopAreaList|DN\/multipleInterfaces\/aggregationData|DN\/myPageNew\/getMyPageNew|DN\/mypage\/getMyPageWaterFall|SHS\/codeTable\/getHomeCodeTableList|SHS\/codeTable\/getPointConfiqUration|DH\/toast\/august\/getToast|DH\/message_query\/index\/getLatestPushMsg|DH\/msg\/ph\/unReadTotal|DN\/searchWord\/getSearchWordInfo)(\?|$) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/cmcc.js, tag=中国移动 App 净化, requires-body=true
+
+[Rewrite]
+^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.png reject-img
+^https:\/\/res\.app\.coc\.10086\.cn\/zmfs\/blank\.html reject-200
+^https?:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/DN\/init\/startInit reject
+
+[MITM]
+hostname = client.app.coc.10086.cn, res.app.coc.10086.cn
