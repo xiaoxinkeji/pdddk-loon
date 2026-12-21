@@ -1,0 +1,24 @@
+#!name = 黑料不打烊广告净化
+#!desc = 普通广告、推荐位与页面净化；不改写账户、财务或会员权益。
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^https?:\/\/(?:www\.)?(?:heiliao|hlwxx|hlcx\d*)\.com\/(?!static\/|favicon|api\/|index\/statistics|uploads\/) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/heiliao.js, tag=黑料不打烊净化, requires-body=true
+http-response ^https?:\/\/(?:www\.)?97baoliao\.com\/(?!usr\/|storage\/|api\/|favicon\.ico) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/heiliao.js, tag=黑料不打烊净化, requires-body=true
+
+[Rewrite]
+^https?:\/\/(?:www\.)?97baoliao\.com\/storage\/static\/popup-feed\.json(?:\?.*)?$ reject-dict
+^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/plugins\/AiSuite\/assets\/js\/adfloat\.js(?:\?.*)?$ reject
+^https?:\/\/(?:www\.)?97baoliao\.com\/usr\/themes\/Mirages\/js\/7\.10\.0\/bottom_ad_poll\.js(?:\?.*)?$ reject
+^https?:\/\/stats\.kwvprfcr\.xyz reject
+^https?:\/\/mc\.yandex\.ru reject
+^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking reject-dict
+^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking reject-dict
+^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking reject-dict
+^https?:\/\/static\.cloudflareinsights\.com\/beacon reject
+^https?:\/\/(?:www\.)?googletagmanager\.com\/(?:gtag\/js|gtm\.js)(?:\?.*)?$ reject
+^https?:\/\/(?:www\.)?google-analytics\.com\/ reject
+
+[MITM]
+hostname = *heiliao*, *hlwxx*, *hlcx*, *97baoliao*, stats.kwvprfcr.xyz, mc.yandex.ru, api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com, static.cloudflareinsights.com, *.googletagmanager.com, *.google-analytics.com
