@@ -1,0 +1,16 @@
+#!name = 百度贴吧广告净化
+#!desc = 普通广告、推荐位与页面净化；不改写账户、财务或会员权益。
+#!author = app2smile/rules (第三方，署名保留)
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)$|tiebaads\/commonbatch|c\/s\/sync$) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/tieba-json.js, tag=百度贴吧净化, requires-body=true
+http-response ^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/c\/f\/(frs\/(page|threadlist|generalTabList)|pb\/page|excellent\/personalized)\?cmd script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/tieba-proto.js, tag=百度贴吧净化, requires-body=true
+
+[Rewrite]
+^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList reject-dict
+^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover reject-dict
+^https:\/\/tiebac\.baidu\.com\/c\/f\/forum\/forumGuide reject-dict
+
+[MITM]
+hostname = tieba.baidu.com, tiebac.baidu.com
