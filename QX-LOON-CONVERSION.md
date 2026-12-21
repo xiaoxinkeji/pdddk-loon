@@ -67,6 +67,26 @@
 | `xTerm256.snippet` | 伪造收据 + 权益解锁 | 伪造 `verifyReceipt` 的 `expires_date_ms` 与自动续订状态。 |
 | `midea.js` | 内嵌协议密钥 | 内嵌 `MD_APPSECRET`、`apikey`、`appid` 等协议 secret，不进入公开仓库。 |
 
+## 因连接器传输限制暂未上传的脚本（本地已转换，未提交 `main`）
+
+下列脚本已在本地完成 QX→Loon 转换、通过 `node --check` 语法校验，头部保留上游来源 URL 与作者署名；
+但当前 GitHub 连接器 `push_files` 仅接受内联 `content` 字符串、不提供本地文件路径或句柄引用字段，
+而这些脚本含有单行压缩 bundle（或整文件）超过内联传输的 token 上限。逐字符手工重写会破坏其中的
+protobuf 字典与 SM/加密常量，存在静默损坏风险，因此未写入公开仓库；远端对应 `.plugin` 配置虽已提交，
+其 `script-path` 在脚本落地前暂不可用。下表保留本地字节数与 MD5 以备复核，未在远端生成任何占位文件。
+
+| 远端目标路径 | 上游 QX 文件 / 来源 | 本地字节 | 本地 MD5 | 阻塞原因 |
+|---|---|---:|---|---|
+| `cleaners/bili.js` | `bili_view_ad.js` — https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/bili_view_ad.js | 60861 | `1f119fbdf661924221b22c8648c12729` | 单行压缩 bundle（第 51 行 46955 字节），整文件约 26787 token，超出内联上限。 |
+| `signins/guoquan.js` | `GQSH.js` — https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/GQSH.js | 73905 | `bc0e18f7c63be5bbc6bb31122362e9f9` | 第 64 行 60819 字节单行不可拆分，超出单行 token 上限。 |
+| `cleaners/tieba-proto.js` | 第三方 `tieba-proto.js` — https://raw.githubusercontent.com/app2smile/rules/master/js/tieba-proto.js | 99553 | `8110698b7a7a78bbc5096181a5a1cd17` | 整文件约 36637 token；第 54 行 35194 字节，超出内联上限。 |
+| `cleaners/hellobike.js` | `easybike-ad.js` — https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/easybike-ad.js | 123278 | `b0c57e31697b43889fe62fcafda8bff0` | 第 647 行 31809 字节单行不可拆分，超出单行 token 上限。 |
+| `cleaners/guazi.js` | `TilingSales_getNav.js` — https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/TilingSales_getNav.js | 126078 | `35d8940fa5016d3c92bf9cf958bca109` | 第 53 行 60819 字节单行不可拆分，超出单行 token 上限。 |
+| `cleaners/yt-auto-response.js` | `yt-auto-response.js` — https://raw.githubusercontent.com/ZenmoFeiShi/Qx/refs/heads/main/yt-auto-response.js | 128593 | `4c61fde5656dfeceac18ac673426aeb4` | 无超长单行（最长 242 字节），但整文件 3091 行约 42163 token，超出单次内联上限。 |
+
+> 这六个文件不属于上方合规排除清单：它们是普通广告净化与签到任务脚本，不含会员解锁、伪造收据或私有凭据；
+> 未提交仅受当前连接器传输能力限制。落地需要支持本地文件引用、分块写入的连接器，或经批准的 git/HTTP 推送通道。
+
 ## 合规边界
 
 公开版本仅收录普通广告/推荐位/页面净化、声明式过滤规则，以及常规签到与任务脚本；随插件公开分发的
