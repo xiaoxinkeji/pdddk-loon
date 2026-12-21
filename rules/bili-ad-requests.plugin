@@ -1,0 +1,10 @@
+#!name = Bilibili Ad Request Block
+#!desc = Blocks source-listed ad conversion and telemetry paths only; excludes gRPC/protobuf rewrites and VIP endpoint changes.
+#!author = 怎么肥事 (@ZenmoFeiShi)
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Rule]
+URL-REGEX,^https?://cm\.bilibili\.com/cm/api/(?:conversion|fees)/,REJECT
+URL-REGEX,^https?://dataflow\.biliapi\.com/log/pbmobile/,REJECT
+URL-REGEX,^https?://api-pt\.chuangyuejoy\.com/ad/,REJECT
+

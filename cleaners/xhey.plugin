@@ -1,0 +1,27 @@
+#!name = Xhey Ad Cleaner
+#!desc = Blocks named third-party ad SDK endpoints and disables ad display flags in the iOS config; excludes keyed AB-test rewriting.
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Rule]
+URL-REGEX,^https?://(?:api|da|tk|adx)\.anythinktech\.com/,REJECT
+URL-REGEX,^https?://api\.toponadss\.com/,REJECT
+URL-REGEX,^https?://mobads(?:-logs)?\.baidu\.com/,REJECT
+URL-REGEX,^https?://mobads-pre-config\.(?:bj|cdn)\.bcebos\.com/,REJECT
+URL-REGEX,^https?://open\.e\.kuaishou\.(?:com|cn)/,REJECT
+URL-REGEX,^https?://stage2\.chelaile\.net\.cn/sdk,REJECT
+URL-REGEX,^https?://ad\.xhey\.top/next/(?:app/adx/|promote/operation/appstart/adx/|ad/event/track/),REJECT
+URL-REGEX,^https?://39\.108\.85\.131/next/(?:ios/config/cache|promote/operation/config/get/cache)(?:\?.*)?$,REJECT
+URL-REGEX,^https?://sdk\.1rtb\.net/sdk/(?:config/v2a|req_ad)(?:\?.*)?$,REJECT
+URL-REGEX,^https?://adx-strategy-api-cn\.statisticslinks\.com/sdk/pl_strategy(?:\?.*)?$,REJECT
+URL-REGEX,^https?://adx-micro\.statisticslinks\.com/http_bid(?:\?.*)?$,REJECT
+URL-REGEX,^https?://da\.statisticslinks\.com/v1/open/da(?:\?.*)?$,REJECT
+URL-REGEX,^https?://tk\.statisticslinks\.com/v2/open/a_tk(?:\?.*)?$,REJECT
+URL-REGEX,^https?://sdkquic\.e\.qq\.com/launch(?:\?.*)?$,REJECT
+URL-REGEX,^https?://als\.baidu\.com/clog/glog(?:\?.*)?$,REJECT
+
+[Script]
+http-response ^https?://jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com/iOSConfig\.txt(?:\?|$) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xhey.js, requires-body=true
+
+[MITM]
+hostname = api.anythinktech.com, da.anythinktech.com, tk.anythinktech.com, adx.anythinktech.com, api.toponadss.com, mobads.baidu.com, mobads-logs.baidu.com, mobads-pre-config.bj.bcebos.com, mobads-pre-config.cdn.bcebos.com, open.e.kuaishou.com, open.e.kuaishou.cn, stage2.chelaile.net.cn, ad.xhey.top, 39.108.85.131, sdk.1rtb.net, adx-strategy-api-cn.statisticslinks.com, adx-micro.statisticslinks.com, da.statisticslinks.com, tk.statisticslinks.com, sdkquic.e.qq.com, als.baidu.com, jt-sdk-ios.oss-cn-beijing.aliyuncs.com

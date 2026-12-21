@@ -1,0 +1,19 @@
+#!name = 微信小程序广告净化
+#!desc = 小桔充电、云快充、同程旅行与美团小程序；仅拦截明确广告接口，不改写账户、财务或会员数据。
+#!author = 怎么肥事 (@ZenmoFeiShi)
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/WxPureDominion.snippet
+#!update = 2026-12-21
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/activityInfo/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/mission\/api\/page\/getPageDetail/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/energy\.xiaojukeji\.com\/energy\/hummer\/api\/resource\/display/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/appAdvertising\/queryAdvertisingByParams/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wxorderextend\/banner\/get/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/wx\.17u\.cn\/wxocbdapi\/adService\/getAd/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/adrec\/getrecads/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mapi\.dianping\.com\/baymax\/getSlotAds/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/web\.meituan\.com\/api\/miniprogram\/tabbar\/all\/query(?:\?|$)/ then response.json.jq(`if (.data | type) == "array" then .data |= map(select(.name == "首页" or .name == "神券" or .name == "我的")) else . end`)
+
+[MITM]
+hostname = energy.xiaojukeji.com, gw3.ykccn.com, wx.17u.cn, web.meituan.com, npay.meituan.com, mapi.dianping.com, a1d5b283e-wx621112590b635086.sh.wxgateway.com, apimobile.meituan.com

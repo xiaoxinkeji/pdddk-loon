@@ -1,0 +1,8 @@
+#!name = Tencent Video Ad Domains
+#!desc = Blocks only the two ad hosts explicitly listed by the source; binary/JCE/protobuf page rewriting is not included.
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Rule]
+DOMAIN,iacc.stgw.qq.com,REJECT
+DOMAIN,tacc.video.qq.com,REJECT

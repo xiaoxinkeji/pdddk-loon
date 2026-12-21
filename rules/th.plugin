@@ -1,0 +1,17 @@
+#!name = 途虎养车净化
+#!desc = 途虎养车净化：仅保留声明式广告/页面清理规则；由 QX 片段转换为 Loon Rewrite/Rule。
+#!author = 怎么肥事
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/TH.snippet
+#!update = 2026-4-14
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-push-message-box\/banner\/cms\/getIndexBanner/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getAutoSuperConfig/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-cms\/circle\/recommend\/v3/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/mkt-gateway\.tuhu\.cn\/mlp-product-search-api\/search\/helper\/defaultAndHotWord/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/cl-gateway\.tuhu\.cn\/cl-shop-api\/shopTab\/getModuleForC/ then response.json.jq(`del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))`)
+response if ${url} ~= /^https:\/\/cl-gateway\.tuhu\.cn\/cl-common-api\/api\/personalCenter\/getCmsModuleList/ then response.json.jq(`.data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != "保养超值卡" and .mainTitle != "特价团购" and .mainTitle != "合作加盟" and .mainTitle != "抖音团购券兑换" and .mainTitle != "集团客户" and .mainTitle != "美团兑换" and .mainTitle != "评价途虎"))`)
+
+[MITM]
+hostname = cl-gateway.tuhu.cn, mkt-gateway.tuhu.cn

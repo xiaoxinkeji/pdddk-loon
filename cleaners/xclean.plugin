@@ -1,0 +1,11 @@
+#!name = XClean for X Web
+#!desc = Local webpage ad, spam and low-quality content filtering; optional translation uses the official X Grok endpoint from the current logged-in page.
+#!author = TG@ZenMoFiShi; KeepXClean contributors (MIT)
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^https?://x\.com/(?:i/api/|)(?:.*)$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xclean.js, requires-body=true
+http-response ^https://abs\.twimg\.com/x-web/xchat/embed/(?:[a-f0-9]{40}/)?assets/isStringUnion-[A-Za-z0-9_-]+\.js(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xclean.js, requires-body=true
+
+[MITM]
+hostname = x.com, abs.twimg.com

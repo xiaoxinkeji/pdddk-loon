@@ -1,0 +1,12 @@
+#!name = Pinduoduo Page Cleaner
+#!desc = Removes promotional tabs, popup lists and home banners only; no account or entitlement changes.
+#!author = 怎么肥事 (@ZenmoFeiShi)
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Script]
+http-response ^https?://api\.pinduoduo\.com/api/alexa/homepage/hub(?:/refresh)?(?:\?|$) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/pinduoduo.js, requires-body=true
+http-response ^https?://api\.pinduoduo\.com/api/(?:aquarius|flow)/hungary/(?:window/)?global/ script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/pinduoduo.js, requires-body=true
+http-response ^https?://api\.pinduoduo\.com/api/growth/nagato/app/index/gather(?:\?|$) script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/pinduoduo.js, requires-body=true
+
+[MITM]
+hostname = api.pinduoduo.com

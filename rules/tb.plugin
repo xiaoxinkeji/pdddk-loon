@@ -1,0 +1,21 @@
+#!name = 贴吧净化
+#!desc = 贴吧净化：仅保留声明式广告/页面清理规则；由 QX 片段转换为 Loon Rewrite/Rule。
+#!author = 怎么肥事、app2smile、可莉
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/TB.snippet
+#!update = 2026-4-14
+
+[Rule]
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/f\/forum\/forumGuide/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/livefeed\/feed/ then response.json.jq(`del(.data.banner.items)`)
+response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/f\/sidebar\/home/ then response.json.jq(`del(.vip_banner, .tools)`)
+response if ${url} ~= /^https:\/\/tiebac\.baidu\.com\/c\/u\/user\/profile/ then response.json.jq(`del(.banner, .duxiaoman_entry, .recom_naws_list, .vip_banner, .namoaixud_entry, .user.user_growth, .zone_info[1].commerce, .zone_info[2].banner, .zone_info[0].common_func, .zone_info[3].game, .zone_info[4].auxiliary_func) | .custom_grid |= map(select(.type != 60 and .type != 53 and .type != 58 and .type != 50 and .type != 10 and .type != 64 and .type != 51 and .type != 52 and .type != 55 and .type != 57 and .type != 62))`)
+response if ${url} ~= /^https:\/\/tieba\.baidu\.com\/c\/f\/frs\/frsBottom/ then response.json.jq(`del(.card_activity.small_card, .card_activity.big_card, .ai_chatroom_guide)`)
+
+[MITM]
+hostname = tieba.baidu.com, tiebac.baidu.com

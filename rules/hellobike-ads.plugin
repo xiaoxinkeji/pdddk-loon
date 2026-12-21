@@ -1,0 +1,10 @@
+#!name = HelloBike Third-Party Ad Block
+#!desc = Blocks only named third-party ad SDK endpoints; excludes HelloBike API scripts, dynamic secrets, wallet and profile changes.
+#!author = TG@ZenMoFiShi
+#!openUrl = https://github.com/xiaoxinkeji/pdddk-loon
+
+[Rule]
+URL-REGEX,^https?://api-htp\.beizi\.biz/mb/sdk0/json(?:\?|$),REJECT
+URL-REGEX,^https?://adservice\.sigmob\.cn/(?:hb/v2/ad|ad/v4)(?:\?|$),REJECT
+URL-REGEX,^https?://tm\.sigmob\.cn/(?:waterfall/v1|strategy/v6)(?:\?|$),REJECT
+URL-REGEX,^https?://(?:mi|v2mi)\.gdt\.qq\.com/(?:gdt_mview\.fcg|server_bidding2)(?:\?|$),REJECT

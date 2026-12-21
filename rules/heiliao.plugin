@@ -1,0 +1,17 @@
+#!name = 黑料不打烊广告拦截
+#!desc = 仅拒绝三个明确广告资源；保留站点内容与通用统计请求。
+#!author = Converted from QX snippet
+#!update = 2026-12-21
+
+[Rule]
+URL-REGEX,^https?://(?:www\.)?97baoliao\.com/storage/static/popup-feed\.json(?:\?.*)?$,REJECT
+URL-REGEX,^https?://(?:www\.)?97baoliao\.com/usr/plugins/AiSuite/assets/js/adfloat\.js(?:\?.*)?$,REJECT
+URL-REGEX,^https?://(?:www\.)?97baoliao\.com/usr/themes/Mirages/js/7\.10\.0/bottom_ad_poll\.js(?:\?.*)?$,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/api1\.cghhqca\.cc\/api\/eventTracking(?:\?.*)?$/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/api\.shuifeng\.cc\/api\/eventTracking(?:\?.*)?$/ then reject_dict(200)
+request if ${url} ~= /^https?:\/\/ads\.zyudkkup\.com\/api\/eventTracking(?:\?.*)?$/ then reject_dict(200)
+
+[MITM]
+hostname = api1.cghhqca.cc, api.shuifeng.cc, ads.zyudkkup.com

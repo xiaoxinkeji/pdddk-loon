@@ -1,0 +1,45 @@
+#!name = 滴滴出行净化
+#!desc = 滴滴出行净化：仅保留声明式广告/页面清理规则；由 QX 片段转换为 Loon Rewrite/Rule。
+#!author = 怎么肥事
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/Didichuxing.snippet
+#!update = 2026-12-17
+
+[Rule]
+DOMAIN,gwp.xiaojukeji.com,REJECT
+IP-CIDR,139.199.244.6/32,REJECT
+IP-CIDR,113.46.225.9/32,REJECT
+IP-CIDR,139.199.244.7/32,REJECT
+IP-CIDR,113.46.225.8/32,REJECT
+IP-CIDR,123.207.209.39/32,REJECT
+IP-CIDR,123.207.209.60/32,REJECT
+IP-CIDR,139.199.240.15/32,REJECT
+IP-CIDR,139.199.240.12/32,REJECT
+IP-CIDR,116.85.3.37/32,REJECT
+IP-CIDR,162.14.157.2/32,REJECT
+IP-CIDR,162.14.157.24/32,REJECT
+IP-CIDR,116.85.1.0/32,REJECT
+IP-CIDR,116.85.1.17/32,REJECT
+IP-CIDR,116.85.1.22/32,REJECT
+IP-CIDR,116.85.3.25/32,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getMulti\?/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/xpget/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/ct\.xiaojukeji\.com\/agent\/v3\/feeds/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/freight\.xiaojukeji\.com\/gateway/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/daijia\.kuaidadi\.com:443\/gateway/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/mget/ then response.json.jq(`if (type) == "object" then (if (.data | type) == "object" then .data = {} else . end) else . end`)
+response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/fast/ then response.json.jq(`if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.marketing_card, .super_banner_card, .car_owner_widget_card, .widget_card) else . end) | (if (.data.disorder_cards | type) == "object" then .data.disorder_cards |= del(.communicate_card, .not_login_bottom_bar, .riding_code_card) else . end) | (if (.data.disorder_cards.car_icon.data | type) == "object" then .data.disorder_cards.car_icon.data |= del(.icon_info_new_agreement) else . end) else . end) else . end`)
+response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/other\/slow/ then response.json.jq(`if (type) == "object" then (if (.data | type) == "object" then (if (.data.order_cards | type) == "object" then .data.order_cards |= del(.new_loss_banner_card) else . end) else . end) else . end`)
+response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/dynamic\/conf/ then response.json.jq(`if (type) == "object" then (if (.data | type) == "object" then (.data |= del(.bottom_bar)) | (if (.data.dache_card_info | type) == "object" then .data.dache_card_info = {} else . end) else . end) else . end`)
+request if ${url} ~= /^https:\/\/api\.udache\.com\/gulfstream\/watson\/v1\/bubble\/getBubble/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/res\.xiaojukeji\.com\/resapi\/activity\/getInsActivityV2/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/ota\/na\/yuantu\/infoList/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v\d\/core/ then response.json.jq(`.data.order_cards.nav_list_card.data |= map(select(.nav_id == "dache_anycar" or .nav_id == "driverservice" or .nav_id == "bike" or .nav_id == "carmate" or .nav_id == "nav_more_v3")) | .data.disorder_cards.bottom_nav_list.data |= map(select(.id == "v6x_home" or .id == "home_page" or .id == "user_center")) | .data.disorder_cards.top_nav_list.data.top_nav_info |= map(select(.name != "旅行" and .name != "车主"))`)
+response if ${url} ~= /^https:\/\/api\.udache\.com\/gulfstream\/pre-sale\/v1\/other\/pGetSceneList/ then response.json.jq(`.data.scene_list |= map(select(.text != "优惠商城")) | .data.show_data |= map(.scene_ids |= map(select(. != "scene_coupon_mall")))`)
+response if ${url} ~= /^https:\/\/conf\.diditaxi\.com\.cn\/homepage\/v1\/oversea\/layout/ then response.json.jq(`del(.data.instances.oversea_main_banner)`)
+response if ${url} ~= /^https:\/\/api\.udache\.com\/gulfstream\/porsche\/v1\/dache_homepage_layout/ then response.json.jq(`del(.data.instances["xp-card-01"])`)
+response if ${url} ~= /^https:\/\/api\.udache\.com\/gulfstream\/passenger-center\/v2\/other\/pInTripLayout/ then response.json.jq(`del(.data.order_components[8].data) | .data.order_components |= map(select(.name != "passenger_common_casper"))`)
+
+[MITM]
+hostname = api.udache.com, common.diditaxi.com.cn, conf.diditaxi.com.cn, ct.xiaojukeji.com, freight.xiaojukeji.com, manhattan.webapp.xiaojukeji.com, mapi.xiaojukeji.com, res.xiaojukeji.com

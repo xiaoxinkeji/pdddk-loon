@@ -1,0 +1,27 @@
+#!name = Soul净化
+#!desc = Soul净化：仅保留声明式广告/页面清理规则；由 QX 片段转换为 Loon Rewrite/Rule。
+#!author = 怎么肥事  感谢@可莉对去除开屏广告提供的帮助
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/Soul.snippet
+#!update = 2026-4-14
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/ssp\.soulapp\.cn\/api\/q/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/api-chat\.soulapp\.cn\/chat\/quick\/menu\/v2/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/api-chat\.soulapp\.cn\/chat\/guide\/defaultWord/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/api-chat\.soulapp\.cn\/chat\/attach\/menu/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/api-chat\.soulapp\.cn\/chat\/entrance\/first/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/chat-live\.soulapp\.cn\/live\/planet\/recListV2/ then reject(200)
+response if ${url} ~= /^https:\/\/api-a\.soulapp\.cn\/v2\/post\/gift\/list/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/post\.soulapp\.cn\/hot\/soul\/rank/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/gateway-mobile-gray\.soulapp\.cn\/mobile\/app\/version\/queryIos/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/post\.soulapp\.cn\/v\d\/post\/homepage\/guide\/card/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/api-user\.soulapp\.cn\/furion\/position\/content/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/api-account\.soulapp\.cn\/teenager\/config/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/47\.110\.187\.87\/winterfell\/(?:v2\/)?getIpByDomain/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/api-a\.soulapp\.cn\/official\/scene\/module/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/chat-live\.soulapp\.cn\/chatroom\/chatClassifyRoomList/ then response.json.jq(`.data.roomList = []`)
+response if ${url} ~= /^https:\/\/api-user\.soulapp\.cn\/v6\/planet\/config/ then response.json.jq(`.data.gameInfo.gameCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) | .data.coreCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对") | if .secondCards then .secondCards |= map(select(.title != "异世界回响" and .title != "狼人魅影" and .title != "梦想海岛王" and .title != "幻想星球" and .title != "爆弹喵" and .title != "星球实验室" and .title != "兴趣群组" and .title != "群聊派对")) else . end | if .style == 2 then .style = 1 else . end)`)
+response if ${url} ~= /^https:\/\/post\.soulapp\.cn\/v2\/post\/recSquare\/subTabs/ then response.json.jq(`.data |= map(select(.tabType == 7 or .tabType == 6 or .tabType == 2))`)
+
+[MITM]
+hostname = 47.110.187.87, api-a.soulapp.cn, api-account.soulapp.cn, api-chat.soulapp.cn, api-user.soulapp.cn, chat-live.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, ssp.soulapp.cn

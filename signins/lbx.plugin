@@ -1,0 +1,10 @@
+#!name=老百姓大药房签到
+#!desc=本机签到脚本；凭据只保存在 Loon 本地，不输出凭据日志。
+#!author=QX-to-Loon local adaptation
+
+[Script]
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/lbx.js, timeout=120
+http-request ^https://mall\.lbxcn\.com/mall/scc-point-member/crm-api/bonus/sign-in script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/lbx.js, timeout=30, requires-body=true
+
+[MITM]
+hostname = mall.lbxcn.com

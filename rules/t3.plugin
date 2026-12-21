@@ -1,0 +1,22 @@
+#!name = T3出行净化
+#!desc = T3出行净化：仅保留声明式广告/页面清理规则；由 QX 片段转换为 Loon Rewrite/Rule。
+#!author = 怎么肥事
+#!homepage = https://github.com/xiaoxinkeji/pdddk-loon/blob/main/T3.snippet
+#!update = 2026-4-14
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/popup/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/negativeScreen/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/open-app-api\/api\/intime\/push\/offline\/pull/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/ad\/act\/v1\/notoken\/addressUp/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/ad\/getNotices/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v1\/resource\/getPageSceneListData/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v1\/resource\/getTripRemind/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/common-app-api\/api\/passenger\/v1\/getCardInfo/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/api\/v3\/resource\/bottom/ then reject_dict(200)
+request if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-app-api\/notoken\/api\/home\/v\d\/leftmenu/ then reject_dict(200)
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/solution-passenger-api\/notoken\/trip\/api\/solution\/passenger\/open\/getHomeMenuList/ then response.json.jq(`.data.baseMenuList |= map(select(.menuId == "100001" or .menuId == "100018" or .menuId == "100046")) | .data.subMenuList = []`)
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNegativescreen/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getActivityPopup/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/ad\/getNotices/ then response.json.jq(`.data = null`)
+response if ${url} ~= /^https:\/\/passenger\.t3go\.cn(:\d+)?\/passenger-activity-api\/notoken\/api\/v\d\/resourceLocation\/floating/ then response.json.jq(`.data = null`)
