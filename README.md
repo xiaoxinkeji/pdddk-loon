@@ -23,15 +23,15 @@ Additional independent plugins are organized by category; these remain separate 
 - `cleaners/`: page-cleaning script plugins
 - `signins/`: scheduled sign-in and utility plugins
 
-Some QX catalog entries were intentionally left out because their source contains incomplete encrypted-response transforms or embedded protocol secrets. The public release includes only files in these directories and the existing Pinduoduo files.
-
+Membership/paid unlock, forged-receipt validation, shared account credentials, embedded protocol secrets, and explicit access-restriction bypass rules are excluded from the public release. The included/excluded file list, attribution, and per-file reasons are documented in [`QX-LOON-CONVERSION.md`](QX-LOON-CONVERSION.md).
 
 ## 其他 QX 项目的 Loon 转换
 
-当前目录收录独立插件草稿，源规则归属与原作者信息保留。已完成语法校验；实际 App 行为仍需在 Loon 中按需启用并测试。会员/付费权益解锁、伪造收据与明确的访问限制绕过规则未纳入。含未完成加密脚本的中国移动草稿只留在本地工作区，未发布。
+独立插件按分类收录，源规则归属与原作者信息保留在脚本头注释中。已完成语法校验；实际 App 行为需在 Loon 中按需启用并测试。
 
 - `rules/`：滴滴、途虎、贴吧、T3、Soul、什么值得买、Keep、虎扑、微博、酷安、顺丰、瓜子、黑料不打烊、哈啰第三方广告、小程序净化、腾讯视频广告域名、B 站广告请求规则
-- `cleaners/`：美团、拼多多、腾讯体育、XClean、Xhey（各自插件与脚本）
-- `signins/`：CalShot、洪泽论坛、NodeSeek、老百姓大药房、随乐游、蔚来、老娘舅、芜优停车、B 站榜单通知、悦马星空、QQ 音乐、莱充签到
+- `cleaners/`：美团、拼多多、腾讯体育、腾讯视频、XClean、Xhey、哈啰出行、瓜子影视、黑料不打烊、B 站 gRPC、微信小程序、百度贴吧、中国移动 App、YouTube
+- `signins/`：CalShot、洪泽论坛、NodeSeek、老百姓大药房、随乐游、蔚来、老娘舅、芜优停车、B 站榜单通知、悦马星空、QQ 音乐、莱充签到、PingMe、WeTalk、锅圈食汇、一点万象、星星充电、皖小能/芜湖充换电
 
-完整工作区审计清单与转换说明见发布目录中的 `QX-LOON-CONVERSION.md`。
+会员/付费权益解锁、伪造收据校验、私有账号凭据、内嵌协议密钥与明确的访问限制绕过规则未纳入公开仓库；
+上游排除文件清单、排除类别与原因见 [`QX-LOON-CONVERSION.md`](QX-LOON-CONVERSION.md)。
