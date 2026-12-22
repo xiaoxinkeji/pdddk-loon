@@ -1,0 +1,7 @@
+#!name = B站星榜热播通知
+#!author = TG@ZenMoFiShi
+#!desc = 每天 18:00 推送 B 站星榜热播
+#!homepage = https://zenmofeishi.github.io/Qx/
+
+[Script]
+B站星榜热播通知 = script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/bilibili-rank.js, type=cron, cronexp=0 18 * * *

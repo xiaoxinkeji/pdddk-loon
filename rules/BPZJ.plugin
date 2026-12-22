@@ -1,0 +1,10 @@
+#!name = 表盘专辑 解锁会员
+#!author = TG@ZenMoFiShi
+#!desc = 表盘专辑解锁会员（打开重写进入软件恢复购买）
+#!homepage = https://zenmofeishi.github.io/Qx/
+
+[Rewrite]
+^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/rules/BPZJ.js
+
+[Script]
+script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/rules/BPZJ.js

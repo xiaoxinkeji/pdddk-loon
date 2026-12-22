@@ -1,0 +1,16 @@
+#!name = 腾讯视频净化
+#!author = TG@ZenMoFiShi
+#!desc = 腾讯视频净化：去除开屏广告、视频播放前广告、底部的多余 tab 栏、我的页面美化、我的界面顶部广告
+#!homepage = https://zenmofeishi.github.io/Qx/
+
+[Rewrite]
+iacc.stgw.qq.com reject
+tacc.video.qq.com reject
+^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-request-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js
+^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js
+^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js
+^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js
+^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js
+
+[Script]
+script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/txvideo.js

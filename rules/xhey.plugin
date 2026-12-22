@@ -1,0 +1,26 @@
+#!name = 今日水印相机广告净化
+#!author = TG@ZenMoFiShi
+#!desc = 今日水印相机（专业版 3.0.186）：全局关广告开关 + TopOn / 百度 / 快手 / CLL 广告请求拦截
+#!homepage = https://zenmofeishi.github.io/Qx/
+
+[Rewrite]
+^https?:\/\/abtest-tx-beijing-01\.saas\.sensorsdata\.cn\/api\/v2\/abtest\/online\/results\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D) url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xhey.js
+^https?:\/\/(?:api|da|tk|adx)\.anythinktech\.com\/ url reject
+^https?:\/\/api\.toponadss\.com\/ url reject
+^https?:\/\/mobads(?:-logs)?\.baidu\.com\/ url reject
+^https?:\/\/mobads-pre-config\.(?:bj|cdn)\.bcebos\.com\/ url reject
+^https?:\/\/open\.e\.kuaishou\.(?:com|cn)\/ url reject
+^https?:\/\/stage2\.chelaile\.net\.cn\/sdk url reject
+^https?:\/\/ad\.xhey\.top\/next\/(?:app\/adx\/|promote\/operation\/appstart\/adx\/|ad\/event\/track\/).* url reject
+^https?:\/\/39\.108\.85\.131\/next\/(?:ios\/config\/cache|promote\/operation\/config\/get\/cache)(?:\?.*)?$ url reject
+^https?:\/\/sdk\.1rtb\.net\/sdk\/(?:config\/v2a|req_ad)(?:\?.*)?$ url reject
+^https?:\/\/adx-strategy-api-cn\.statisticslinks\.com\/sdk\/pl_strategy(?:\?.*)?$ url reject
+^https?:\/\/adx-micro\.statisticslinks\.com\/http_bid(?:\?.*)?$ url reject
+^https?:\/\/da\.statisticslinks\.com\/v1\/open\/da(?:\?.*)?$ url reject
+^https?:\/\/tk\.statisticslinks\.com\/v2\/open\/a_tk(?:\?.*)?$ url reject
+^https?:\/\/sdkquic\.e\.qq\.com\/launch(?:\?.*)?$ url reject
+^https?:\/\/als\.baidu\.com\/clog\/glog(?:\?.*)?$ url reject
+^https?:\/\/jt-sdk-ios\.oss-cn-beijing\.aliyuncs\.com\/iOSConfig\.txt(?:\?.*)?$ url script-response-body https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xhey.js
+
+[Script]
+script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/cleaners/xhey.js

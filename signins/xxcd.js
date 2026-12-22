@@ -32,7 +32,7 @@ function loonFetch(opts) {
         const fn = method === "GET" ? $httpClient.get : $httpClient.post;
         if (typeof fn !== "function") { reject(new Error("Loon $httpClient." + method + " unavailable")); return; }
         fn.call($httpClient, opts, function (error, response, data) {
-            if (error) { reject(error instanceof Error ? error : new Error(typeof error === "string" ? JSON.stringify(error))); return; }
+            if (error) { reject(error instanceof Error ? error : new Error(typeof error === "string" ? error : JSON.stringify(error))); return; }
             const res = response || {};
             resolve({
                 statusCode: res.statusCode !== undefined ? res.statusCode : res.status,

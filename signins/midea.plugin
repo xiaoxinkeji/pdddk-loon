@@ -1,0 +1,7 @@
+#!name = 美的服务签到
+#!author = TG@ZenMoFiShi
+#!desc = 美的服务小程序每日自动签到，自动获取与刷新 CK（进入会员中心一次）
+#!homepage = https://zenmofeishi.github.io/Qx/
+
+[Script]
+美的服务签到 = script-path=https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/midea.js, type=cron, cronexp=0 8 * * *
