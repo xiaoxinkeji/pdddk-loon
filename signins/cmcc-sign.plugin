@@ -5,4 +5,4 @@
 
 [Script]
 cron "0 8 * * *" then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign.js") with tag="中国移动签到", timeout=300
-request if ${url} ~= /^https?:\/\/wx\.10086\.cn\/(qwhdhub|hlwyxhdhub)\/api\//i then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_cookie.js") with tag="中国移动Cookie"
+request if ${url} ~= /^https?:\/\/wx\.10086\.cn\/(qwhdhub|hlwyxhdhub)\//i then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_cookie.js") with tag="中国移动Cookie"
