@@ -1,8 +1,7 @@
 #!name = 中国移动自动签到
-#!desc = 每日 08:00 定时签到打卡/每日抽奖/活动确认；登录态由抓包脚本自动捕获
+#!desc = 打开中国移动活动页即时捕获新鲜登录态并补签（打卡/抽奖/活动确认），当天幂等
 #!author = kovak
 #!homepage = https://wx.10086.cn/qwhdhub/qwhdmark/1021122301
 
 [Script]
-cron "0 8 * * *" then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign.js") with tag="中国移动签到", timeout=300
-request if ${url} ~= /^https?:\/\/wx\.10086\.cn\/(qwhdhub|hlwyxhdhub)\//i then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_cookie.js") with tag="中国移动Cookie"
+request if ${url} ~= /^https?:\/\/wx\.10086\.cn\/(qwhdhub|hlwyxhdhub)\//i then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_auto_sign.js") with tag="中国移动签到", requires_body=false
