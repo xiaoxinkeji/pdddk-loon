@@ -1,7 +1,12 @@
-#!name = 中国移动自动签到
-#!desc = 打开中国移动活动页即时捕获新鲜登录态并补签（打卡/抽奖/活动确认），当天幂等
+#!name = 中国移动签到（自包含·攻克版）
+#!desc = QX cmcc-sign v1.0.1 -> Loon。打开 App「我的->签到有礼」一次即捕获 autoLogin 模板，CK 失效自动铸造新 App 会话补签并领累计任务奖励。MITM 域名 wx.10086.cn / client.app.coc.10086.cn 需另挂。
 #!author = kovak
-#!homepage = https://wx.10086.cn/qwhdhub/qwhdmark/1021122301
 
 [Script]
-request if ${url} ~= /^https?:\/\/wx\.10086\.cn\/(qwhdhub|hlwyxhdhub)\//i then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_auto_sign.js") with tag="中国移动签到", requires_body=false
+cron "5 8 * * *" then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", timeout=300
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=false
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=false
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=true
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=true
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=true
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://raw.githubusercontent.com/xiaoxinkeji/pdddk-loon/main/signins/cmcc_sign_loon.js") with tag="中国移动签到", requires_body=true
